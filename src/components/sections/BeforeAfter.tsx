@@ -10,7 +10,10 @@ function CompareSlider({ pair }: { pair: BeforeAfterPair | null }) {
   const layer = (side: 'before' | 'after') =>
     pair ? (
       <img
-        src={pair[side]}
+        src={pair[side].src}
+        srcSet={pair[side].srcSet}
+        sizes="(min-width: 1024px) 620px, 100vw"
+        decoding="async"
         alt={`${pair.label} — ${side}`}
         loading="lazy"
         className="absolute inset-0 size-full object-cover"

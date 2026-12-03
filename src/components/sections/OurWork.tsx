@@ -98,8 +98,15 @@ export function OurWork() {
               >
                 <img
                   src={item.src}
+                  srcSet={item.srcSet}
+                  sizes={
+                    item.wide
+                      ? '(min-width: 1024px) 760px, (min-width: 768px) 33vw, 50vw'
+                      : '(min-width: 1024px) 370px, (min-width: 768px) 33vw, 50vw'
+                  }
                   alt={item.alt}
                   loading="lazy"
+                  decoding="async"
                   className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-navy-900/50 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />

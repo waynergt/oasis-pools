@@ -33,6 +33,8 @@ Almost everything the client may ask to change lives in **`src/data/site.ts`**:
 - `plans` — plan names and what each includes (no prices on purpose: every plan is quoted for free).
 - `services`, `reasons`, `values`, `healthCheckItems` — page copy.
 - `gallery` — photos for **Our Work** (files in `src/assets/img/`). `wide: true` makes a photo span two columns.
+  Add a photo with `photo('file-name')` (no extension). Smaller copies (400–1600px) are generated at build time
+  (`vite-imagetools`), so each device downloads only the size it needs; the lightbox shows the full-size original.
 - `mapCities`, `areaGroups` — cities on the Service Area map (Denver metro & Front Range, home base Aurora) and the grouped city lists next to it.
 - `images.heroVideo` — optional. The hero shows animated pool water drawn in the browser (WebGL, no file
   needed). To use a real video instead, put e.g. `hero-water.mp4` in `public/` and set

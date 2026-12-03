@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { imagetools } from 'vite-imagetools'
 
 /**
  * Public URL of the site. Set VITE_SITE_URL in Vercel (and .env) when the custom domain is live,
@@ -45,7 +46,7 @@ export default defineConfig(({ mode }) => {
   const siteUrl = (env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 
   return {
-    plugins: [react(), tailwindcss(), seoFiles(siteUrl)],
+    plugins: [react(), tailwindcss(), imagetools(), seoFiles(siteUrl)],
     define: { __SITE_URL__: JSON.stringify(siteUrl) },
   }
 })

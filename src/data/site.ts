@@ -8,21 +8,7 @@
 import type { IconName } from '../components/Icon'
 
 import heroImg from '../assets/img/hero-rock-slide.webp'
-import infinityImg from '../assets/img/infinity-pool.webp'
-import fountainImg from '../assets/img/fountain-pool.webp'
-import poolSpaImg from '../assets/img/pool-and-spa.webp'
-import spaImg from '../assets/img/spa-jets.webp'
-import kidneyImg from '../assets/img/kidney-pool.webp'
-import tiledImg from '../assets/img/tiled-pool.webp'
 import equipmentWallImg from '../assets/img/equipment-wall.webp'
-import equipmentPumpsImg from '../assets/img/equipment-pumps.webp'
-import equipNewInstallImg from '../assets/img/equipment-new-install.webp'
-import equipPadFilterImg from '../assets/img/equipment-pad-filter.webp'
-import equipPumpPlumbingImg from '../assets/img/equipment-pump-plumbing.webp'
-import equipManifoldImg from '../assets/img/equipment-manifold.webp'
-import equipValvesImg from '../assets/img/equipment-valves.webp'
-import beforePoolSpaImg from '../assets/img/before-pool-spa.webp'
-import afterPoolSpaImg from '../assets/img/after-pool-spa.webp'
 
 import poolWaterfallsVideo from '../assets/video/pool-waterfalls.mp4'
 import poolWaterfallsPoster from '../assets/video/pool-waterfalls.webp'
@@ -32,6 +18,26 @@ import equipmentWalkthroughVideo from '../assets/video/equipment-walkthrough.mp4
 import equipmentWalkthroughPoster from '../assets/video/equipment-walkthrough.webp'
 import poolBalconyVideo from '../assets/video/pool-balcony.mp4'
 import poolBalconyPoster from '../assets/video/pool-balcony.webp'
+
+/**
+ * Photos in src/assets/img: the original (full size, used in the lightbox) plus smaller copies generated
+ * at build time, so phones and small cards download only the size they need. Same quality, fewer bytes.
+ */
+const originals = import.meta.glob<string>(['../assets/img/*.webp', '!**/logo.webp'], { eager: true, import: 'default' })
+const resized = import.meta.glob<string>(['../assets/img/*.webp', '!**/logo.webp'], {
+  eager: true,
+  import: 'default',
+  query: '?w=400;800;1200;1600&withoutEnlargement&format=webp&quality=80&as=srcset',
+})
+
+export type Photo = { src: string; srcSet: string }
+
+/** `photo('infinity-pool')` → original + responsive versions of src/assets/img/infinity-pool.webp */
+function photo(name: string): Photo {
+  const key = `../assets/img/${name}.webp`
+  if (!originals[key]) throw new Error(`Missing image: src/assets/img/${name}.webp`)
+  return { src: originals[key], srcSet: resized[key] }
+}
 
 export const business = {
   name: 'Oasis Pools',
@@ -233,8 +239,7 @@ export const plans: Plan[] = [
   },
 ]
 
-export type GalleryItem = {
-  src: string
+export type GalleryItem = Photo & {
   caption: string
   alt: string
   /** Spans two columns on large screens. */
@@ -242,24 +247,24 @@ export type GalleryItem = {
 }
 
 export const gallery: GalleryItem[] = [
-  { src: infinityImg, caption: 'Infinity Pool Care', alt: 'Modern infinity-edge pool with clear water', wide: true },
-  { src: fountainImg, caption: 'Water Features', alt: 'Pool with arching deck jet fountains' },
-  { src: poolSpaImg, caption: 'Pool & Spa Service', alt: 'Freeform pool and attached spa with flagstone deck' },
-  { src: spaImg, caption: 'Spa Cleaning', alt: 'Crystal-clear spa with jets running' },
-  { src: kidneyImg, caption: 'Weekly Maintenance', alt: 'Kidney-shaped pool with brick coping' },
-  { src: tiledImg, caption: 'Tile & Waterline', alt: 'Freshly cleaned pool with blue waterline tile' },
-  { src: heroImg, caption: 'Rock Waterfall Pool', alt: 'Pool with natural rock waterfall, slide and attached spa' },
-  { src: equipmentPumpsImg, caption: 'Equipment Installs', alt: 'New pool pumps, filter and plumbing installed' },
+  { ...photo('infinity-pool'), caption: 'Infinity Pool Care', alt: 'Modern infinity-edge pool with clear water', wide: true },
+  { ...photo('fountain-pool'), caption: 'Water Features', alt: 'Pool with arching deck jet fountains' },
+  { ...photo('pool-and-spa'), caption: 'Pool & Spa Service', alt: 'Freeform pool and attached spa with flagstone deck' },
+  { ...photo('spa-jets'), caption: 'Spa Cleaning', alt: 'Crystal-clear spa with jets running' },
+  { ...photo('kidney-pool'), caption: 'Weekly Maintenance', alt: 'Kidney-shaped pool with brick coping' },
+  { ...photo('tiled-pool'), caption: 'Tile & Waterline', alt: 'Freshly cleaned pool with blue waterline tile' },
+  { ...photo('hero-rock-slide'), caption: 'Rock Waterfall Pool', alt: 'Pool with natural rock waterfall, slide and attached spa' },
+  { ...photo('equipment-pumps'), caption: 'Equipment Installs', alt: 'New pool pumps, filter and plumbing installed' },
   {
-    src: equipNewInstallImg,
+    ...photo('equipment-new-install'),
     caption: 'New Equipment Pad',
     alt: 'Brand-new pool pumps, filter, heater and control panel installed on a concrete pad',
     wide: true,
   },
-  { src: equipPadFilterImg, caption: 'Pump & Filter Service', alt: 'Pool pump, cartridge filter and heater with new plumbing' },
-  { src: equipPumpPlumbingImg, caption: 'Pump & Plumbing Repair', alt: 'Pool pump with new valves and PVC plumbing' },
-  { src: equipManifoldImg, caption: 'Valve & Plumbing Work', alt: 'New PVC valve manifold next to a pool filter' },
-  { src: equipValvesImg, caption: 'Custom Plumbing', alt: 'Pool filter with newly installed PVC valves and bypass plumbing' },
+  { ...photo('equipment-pad-filter'), caption: 'Pump & Filter Service', alt: 'Pool pump, cartridge filter and heater with new plumbing' },
+  { ...photo('equipment-pump-plumbing'), caption: 'Pump & Plumbing Repair', alt: 'Pool pump with new valves and PVC plumbing' },
+  { ...photo('equipment-manifold'), caption: 'Valve & Plumbing Work', alt: 'New PVC valve manifold next to a pool filter' },
+  { ...photo('equipment-valves'), caption: 'Custom Plumbing', alt: 'Pool filter with newly installed PVC valves and bypass plumbing' },
 ]
 
 export type WorkVideo = {
@@ -347,8 +352,8 @@ export const areaGroups: { id: MapCity['group']; title: string }[] = [
 ]
 
 export type BeforeAfterPair = {
-  before: string
-  after: string
+  before: Photo
+  after: Photo
   label: string
   /** Width / height of the photos, e.g. '1200/1032'. */
   aspect?: string
@@ -356,7 +361,7 @@ export type BeforeAfterPair = {
 
 /** Real before & after pairs. Empty = placeholder (dev only). */
 export const beforeAfter: BeforeAfterPair[] = [
-  { before: beforePoolSpaImg, after: afterPoolSpaImg, label: 'Pool & spa clean-up', aspect: '1200/1032' },
+  { before: photo('before-pool-spa'), after: photo('after-pool-spa'), label: 'Pool & spa clean-up', aspect: '1200/1032' },
 ]
 
 export const reasons: { icon: IconName; title: string; text: string }[] = [
