@@ -5,8 +5,7 @@ import { Modal } from '../ui/Modal'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeader } from '../ui/SectionHeader'
 import { BeforeAfter } from './BeforeAfter'
-
-
+import { WorkVideos } from './WorkVideos'
 
 function Lightbox({ index, onClose, onMove }: { index: number | null; onClose: () => void; onMove: (d: number) => void }) {
   useEffect(() => {
@@ -81,7 +80,7 @@ export function OurWork() {
         <SectionHeader
           eyebrow="Our Work"
           title="Real Pools. Real Results."
-          text="A look at some of the pools, spas and equipment our team has cleaned, repaired and maintained."
+          text="A look at some of the pools, spas and equipment our team has cleaned, repaired, installed and maintained."
         />
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
@@ -125,6 +124,8 @@ export function OurWork() {
             <Icon name="chevronDown" size={18} className={`transition-transform ${showAll ? 'rotate-180' : ''}`} />
           </button>
         )}
+
+        <WorkVideos />
 
         <BeforeAfter />
       </div>

@@ -37,8 +37,22 @@ Almost everything the client may ask to change lives in **`src/data/site.ts`**:
 - `images.heroVideo` — optional. The hero shows animated pool water drawn in the browser (WebGL, no file
   needed). To use a real video instead, put e.g. `hero-water.mp4` in `public/` and set
   `heroVideo: '/hero-water.mp4'`. If a browser can't run WebGL, the hero photo is shown instead.
-- `beforeAfter` — add `{ before, after, label }` pairs when the client sends photos. While empty, the
+- `workVideos` — short clips in **Our Work → Watch Our Work** (files in `src/assets/video/`, each `.mp4` with a
+  `.webp` poster). They play muted only while on screen; clicking opens a larger player. `wide: true` = landscape clip.
+- `beforeAfter` — `{ before, after, label, aspect }` pairs for the compare slider (first pair is shown). While empty, the
   Before & After block only shows in `npm run dev` and is hidden in the production build.
+
+### Adding client photos & videos
+
+Raw files from the client (WhatsApp, phone) go in `pagina-oasis-pools/` (git-ignored). Convert before adding:
+
+```bash
+# photo → WebP, max 1600px
+ffmpeg -i input.jpeg -vf "scale='min(1600,iw)':-2" -f image2pipe -vcodec png - | cwebp -q 78 -o src/assets/img/name.webp -- -
+# video → small MP4 without audio + poster
+ffmpeg -i input.mp4 -an -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart src/assets/video/name.mp4
+ffmpeg -ss 1 -i src/assets/video/name.mp4 -frames:v 1 -f image2pipe -vcodec png - | cwebp -q 72 -o src/assets/video/name.webp -- -
+```
 
 Design tokens (colors, fonts, animations) are in `src/index.css` under `@theme`
 (same values as the Figma variables). Example: `bg-navy-800`, `text-gold-300`, `text-muted`.
@@ -105,7 +119,7 @@ src/
   components/
     layout/               ← TopBar, Navbar, MobileMenu, Footer, StickyCTA
     layout/WhatsAppButton ← floating WhatsApp bubble (tablet/desktop)
-    sections/             ← Hero, Services (+HealthCheck), Plans, OurWork (+BeforeAfter),
+    sections/             ← Hero, Services (+HealthCheck), Plans, OurWork (+WorkVideos, BeforeAfter),
                             WhyChooseUs, Reviews, About, ServiceArea (Colorado map), Contact (+QuoteForm)
     ui/                   ← Button, Reveal (scroll animation), Modal, SectionHeader, CheckItem,
                             SocialLinks, PoolWater (animated hero water)
@@ -117,6 +131,6 @@ src/
 - [x] Instagram
 - [ ] Facebook page link
 - [x] Quote form endpoint (Formspree, `VITE_FORM_ENDPOINT` set in Vercel)
-- [ ] Real before & after photos
+- [x] Real before & after photos (1 pair — more welcome)
 - [ ] Confirm the Pool Health Check is free and the content of each plan
 - [x] Domain: oasispoolsdenver.com (Cloudflare DNS → Vercel). `oasis-pools-six.vercel.app` redirects to it via `vercel.json`

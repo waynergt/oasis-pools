@@ -4,7 +4,6 @@
  *
  * TODO (pending from client):
  *  - Facebook page link (fill in social.facebook)
- *  - real before & after photos
  */
 import type { IconName } from '../components/Icon'
 
@@ -17,6 +16,22 @@ import kidneyImg from '../assets/img/kidney-pool.webp'
 import tiledImg from '../assets/img/tiled-pool.webp'
 import equipmentWallImg from '../assets/img/equipment-wall.webp'
 import equipmentPumpsImg from '../assets/img/equipment-pumps.webp'
+import equipNewInstallImg from '../assets/img/equipment-new-install.webp'
+import equipPadFilterImg from '../assets/img/equipment-pad-filter.webp'
+import equipPumpPlumbingImg from '../assets/img/equipment-pump-plumbing.webp'
+import equipManifoldImg from '../assets/img/equipment-manifold.webp'
+import equipValvesImg from '../assets/img/equipment-valves.webp'
+import beforePoolSpaImg from '../assets/img/before-pool-spa.webp'
+import afterPoolSpaImg from '../assets/img/after-pool-spa.webp'
+
+import poolWaterfallsVideo from '../assets/video/pool-waterfalls.mp4'
+import poolWaterfallsPoster from '../assets/video/pool-waterfalls.webp'
+import spaJetsVideo from '../assets/video/spa-jets.mp4'
+import spaJetsPoster from '../assets/video/spa-jets.webp'
+import equipmentWalkthroughVideo from '../assets/video/equipment-walkthrough.mp4'
+import equipmentWalkthroughPoster from '../assets/video/equipment-walkthrough.webp'
+import poolBalconyVideo from '../assets/video/pool-balcony.mp4'
+import poolBalconyPoster from '../assets/video/pool-balcony.webp'
 
 export const business = {
   name: 'Oasis Pools',
@@ -235,6 +250,32 @@ export const gallery: GalleryItem[] = [
   { src: tiledImg, caption: 'Tile & Waterline', alt: 'Freshly cleaned pool with blue waterline tile' },
   { src: heroImg, caption: 'Rock Waterfall Pool', alt: 'Pool with natural rock waterfall, slide and attached spa' },
   { src: equipmentPumpsImg, caption: 'Equipment Installs', alt: 'New pool pumps, filter and plumbing installed' },
+  {
+    src: equipNewInstallImg,
+    caption: 'New Equipment Pad',
+    alt: 'Brand-new pool pumps, filter, heater and control panel installed on a concrete pad',
+    wide: true,
+  },
+  { src: equipPadFilterImg, caption: 'Pump & Filter Service', alt: 'Pool pump, cartridge filter and heater with new plumbing' },
+  { src: equipPumpPlumbingImg, caption: 'Pump & Plumbing Repair', alt: 'Pool pump with new valves and PVC plumbing' },
+  { src: equipManifoldImg, caption: 'Valve & Plumbing Work', alt: 'New PVC valve manifold next to a pool filter' },
+  { src: equipValvesImg, caption: 'Custom Plumbing', alt: 'Pool filter with newly installed PVC valves and bypass plumbing' },
+]
+
+export type WorkVideo = {
+  src: string
+  poster: string
+  caption: string
+  /** Landscape clip: takes two columns on desktop. */
+  wide?: boolean
+}
+
+/** Short clips for the "Our Work" section (muted, autoplay while on screen). */
+export const workVideos: WorkVideo[] = [
+  { src: poolWaterfallsVideo, poster: poolWaterfallsPoster, caption: 'Crystal-Clear Water' },
+  { src: spaJetsVideo, poster: spaJetsPoster, caption: 'Spa Jets Running' },
+  { src: equipmentWalkthroughVideo, poster: equipmentWalkthroughPoster, caption: 'Equipment Check', wide: true },
+  { src: poolBalconyVideo, poster: poolBalconyPoster, caption: 'Sparkling Clean Pool' },
 ]
 
 /**
@@ -305,10 +346,18 @@ export const areaGroups: { id: MapCity['group']; title: string }[] = [
   { id: 'east', title: 'East of Aurora' },
 ]
 
-export type BeforeAfterPair = { before: string; after: string; label: string }
+export type BeforeAfterPair = {
+  before: string
+  after: string
+  label: string
+  /** Width / height of the photos, e.g. '1200/1032'. */
+  aspect?: string
+}
 
-/** Add real pairs here when the client sends them. Empty = placeholder (dev only). */
-export const beforeAfter: BeforeAfterPair[] = []
+/** Real before & after pairs. Empty = placeholder (dev only). */
+export const beforeAfter: BeforeAfterPair[] = [
+  { before: beforePoolSpaImg, after: afterPoolSpaImg, label: 'Pool & spa clean-up', aspect: '1200/1032' },
+]
 
 export const reasons: { icon: IconName; title: string; text: string }[] = [
   { icon: 'clock', title: 'Reliable Service', text: 'We show up when we say we will — every visit.' },

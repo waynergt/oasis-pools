@@ -9,7 +9,13 @@ function CompareSlider({ pair }: { pair: BeforeAfterPair | null }) {
 
   const layer = (side: 'before' | 'after') =>
     pair ? (
-      <img src={pair[side]} alt={`${pair.label} — ${side}`} className="absolute inset-0 size-full object-cover" draggable={false} />
+      <img
+        src={pair[side]}
+        alt={`${pair.label} — ${side}`}
+        loading="lazy"
+        className="absolute inset-0 size-full object-cover"
+        draggable={false}
+      />
     ) : (
       // Placeholder until the client sends real photos
       <div
@@ -24,7 +30,10 @@ function CompareSlider({ pair }: { pair: BeforeAfterPair | null }) {
     )
 
   return (
-    <div className="relative aspect-[620/340] w-full touch-none overflow-hidden rounded-[20px] select-none">
+    <div
+      className="relative w-full touch-none overflow-hidden rounded-[20px] select-none"
+      style={{ aspectRatio: pair?.aspect ?? '620/340' }}
+    >
       {layer('after')}
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         {layer('before')}
@@ -70,8 +79,9 @@ export function BeforeAfter() {
           <span className="eyebrow text-ocean-600">Before &amp; After</span>
           <h3 className="font-display text-[28px] font-semibold text-navy-800">See the Oasis Difference</h3>
           <p className="text-muted">
-            Green pool to crystal clear. Dirty filter to spotless. Stained deck to sealed and fresh. Drag the slider
-            to compare real transformations.
+            {pair
+              ? 'A leaf-filled pool and spa brought back to clean, balanced, ready-to-swim water by our team. Drag the slider to compare.'
+              : 'Green pool to crystal clear. Dirty filter to spotless. Stained deck to sealed and fresh. Drag the slider to compare real transformations.'}
           </p>
           {!pair && (
             <p className="w-fit rounded-lg bg-gold-300/30 px-3 py-1.5 text-sm font-medium text-navy-800">

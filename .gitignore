@@ -14,3 +14,6 @@ npm-debug.log*
 !.vscode/extensions.json
 .idea
 .DS_Store
+
+# Raw client media (optimized copies live in src/assets)
+pagina-oasis-pools/
